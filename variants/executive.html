@@ -140,7 +140,7 @@
        ===================================================================== */
     *, *::before, *::after { box-sizing: border-box; }
     html {
-      scroll-behavior: smooth;
+      scroll-behavior: auto;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -152,7 +152,7 @@
       font-size: 16px;
       line-height: 1.62;
       overflow-x: clip;
-      transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+      transition: background-color 0.12s ease, color 0.12s ease;
     }
 
     /* Subtle tactile editorial paper grain overlay */
@@ -285,9 +285,8 @@
       border: 1px solid transparent;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
-    .btn:active { transform: translateY(1px); }
     .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 
     .btn-primary {
@@ -298,8 +297,6 @@
     .btn-primary:hover {
       background: var(--whatsapp-hover);
       border-color: var(--whatsapp-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 10px 20px -12px rgba(22, 101, 52, 0.65);
     }
 
     .btn-ink {
@@ -309,7 +306,6 @@
     }
     .btn-ink:hover {
       opacity: 0.9;
-      transform: translateY(-1px);
     }
 
     .btn-outline {
@@ -347,7 +343,7 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid transparent;
-      transition: border-color 0.25s var(--ease), background-color 0.3s var(--ease);
+      transition: border-color 0.12s ease, background-color 0.12s ease;
     }
     .site-header.scrolled { border-bottom-color: var(--line); }
 
@@ -415,13 +411,11 @@
       bottom: 1px;
       height: 1px;
       background: var(--accent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.25s var(--ease);
+      opacity: 0;
     }
     .nav-links a:hover,
     .nav-links a.active { color: var(--ink); }
-    .nav-links a.active::after { transform: scaleX(1); }
+    .nav-links a.active::after { opacity: 1; }
 
     .header-actions {
       display: flex;
@@ -621,9 +615,7 @@
       aspect-ratio: 16 / 10;
       object-fit: cover;
       object-position: 62% center;
-      transition: transform 0.9s var(--ease);
     }
-    .photo-frame:hover img { transform: scale(1.025); }
     .photo-caption {
       display: flex;
       justify-content: space-between;
@@ -695,7 +687,7 @@
     .metric-cell {
       background: var(--bg-alt);
       padding: 32px 24px;
-      transition: background-color 0.25s var(--ease);
+      transition: background-color 0.12s ease;
     }
     .metric-cell:hover { background: var(--surface); }
     .metric-num {
@@ -750,15 +742,14 @@
       bottom: -3px;
       height: 2px;
       background: var(--accent);
-      transform: scaleX(0);
-      transition: transform 0.25s var(--ease);
+      opacity: 0;
     }
     .tab-btn:hover { color: var(--ink); }
     .tab-btn[aria-selected="true"] {
       color: var(--ink);
       font-weight: 600;
     }
-    .tab-btn[aria-selected="true"]::after { transform: scaleX(1); }
+    .tab-btn[aria-selected="true"]::after { opacity: 1; }
 
     /* Swiss hairline grid */
     .pillars-grid {
@@ -780,7 +771,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 24px;
-      transition: background-color 0.25s var(--ease), opacity 0.25s var(--ease);
+      transition: background-color 0.12s ease;
     }
     .pillar-card:hover { background: var(--bg-alt); }
     .pillar-card[hidden] { display: none; }
@@ -965,14 +956,11 @@
     }
     .step-arrow {
       opacity: 0;
-      transform: translateX(-4px);
-      transition: opacity 0.2s, transform 0.2s;
       font-size: 0.9rem;
       color: var(--accent-band);
     }
     .step-btn[aria-selected="true"] .step-arrow {
       opacity: 1;
-      transform: translateX(0);
     }
 
     .cadence-panel {
@@ -1033,13 +1021,7 @@
       color: var(--band-ink);
       line-height: 1.5;
     }
-    .panel-fade {
-      animation: panelIn 0.32s var(--ease);
-    }
-    @keyframes panelIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .panel-fade { animation: none; }
 
     /* =====================================================================
        EXPERIENCE TIMELINE
@@ -1235,7 +1217,6 @@
       height: 100%;
       background: var(--accent);
       width: 0;
-      transition: width 0.9s var(--ease);
     }
     .lang-context {
       margin: 0;
@@ -1488,7 +1469,7 @@
       position: fixed;
       bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
+      transform: translateX(-50%);
       z-index: 120;
       padding: 11px 18px;
       background: var(--ink);
@@ -1500,22 +1481,17 @@
       box-shadow: var(--shadow-soft);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+      transition: opacity 0.15s ease;
     }
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translateX(-50%);
     }
 
     /* =====================================================================
        SCROLL REVEAL
        ===================================================================== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
-    }
-    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal { opacity: 1; transform: none; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -1761,17 +1737,17 @@
       <div class="container">
         <div class="metrics-grid">
           <div class="metric-cell reveal">
-            <p class="metric-num" data-count="1500" data-suffix="+">1,500+</p>
+            <p class="metric-num">1,500+</p>
             <p class="metric-label">Workers coordinated</p>
             <p class="metric-sub">Daily deployment, attendance &amp; transport</p>
           </div>
           <div class="metric-cell reveal">
-            <p class="metric-num" data-count="7" data-suffix="+">7+</p>
+            <p class="metric-num">7+</p>
             <p class="metric-label">Years in ops &amp; data</p>
             <p class="metric-sub">2019–present across India &amp; UAE</p>
           </div>
           <div class="metric-cell reveal">
-            <p class="metric-num" data-count="5" data-suffix="">5</p>
+            <p class="metric-num">5</p>
             <p class="metric-label">Languages spoken</p>
             <p class="metric-sub">Direct crew, camp &amp; client comms</p>
           </div>
@@ -2090,7 +2066,7 @@
                   <span class="lang-name">Tamil</span>
                   <span class="lang-level">Native</span>
                 </div>
-                <div class="lang-bar-track"><div class="lang-bar-fill" data-width="100%"></div></div>
+                <div class="lang-bar-track"><div class="lang-bar-fill" style="width:100%"></div></div>
                 <p class="lang-context">Primary native language — effortless crew communication</p>
               </div>
               <div class="lang-row">
@@ -2098,7 +2074,7 @@
                   <span class="lang-name">Hindi</span>
                   <span class="lang-level">Fluent</span>
                 </div>
-                <div class="lang-bar-track"><div class="lang-bar-fill" data-width="92%"></div></div>
+                <div class="lang-bar-track"><div class="lang-bar-fill" style="width:92%"></div></div>
                 <p class="lang-context">Daily coordination with site crews, drivers &amp; foremen</p>
               </div>
               <div class="lang-row">
@@ -2106,7 +2082,7 @@
                   <span class="lang-name">Malayalam</span>
                   <span class="lang-level">Fluent</span>
                 </div>
-                <div class="lang-bar-track"><div class="lang-bar-fill" data-width="92%"></div></div>
+                <div class="lang-bar-track"><div class="lang-bar-fill" style="width:92%"></div></div>
                 <p class="lang-context">Crews, camp administration &amp; accommodation staff</p>
               </div>
               <div class="lang-row">
@@ -2114,7 +2090,7 @@
                   <span class="lang-name">English</span>
                   <span class="lang-level">Professional</span>
                 </div>
-                <div class="lang-bar-track"><div class="lang-bar-fill" data-width="88%"></div></div>
+                <div class="lang-bar-track"><div class="lang-bar-fill" style="width:88%"></div></div>
                 <p class="lang-context">Client site engineers, management reports &amp; written email</p>
               </div>
               <div class="lang-row">
@@ -2122,7 +2098,7 @@
                   <span class="lang-name">Kannada</span>
                   <span class="lang-level">Working</span>
                 </div>
-                <div class="lang-bar-track"><div class="lang-bar-fill" data-width="64%"></div></div>
+                <div class="lang-bar-track"><div class="lang-bar-fill" style="width:64%"></div></div>
                 <p class="lang-context">Day-to-day site troubleshooting without needing a translator</p>
               </div>
             </div>
@@ -2419,49 +2395,7 @@
       window.addEventListener('scroll', updateActiveNav, { passive: true });
       updateActiveNav();
 
-      /* -------------------------------------------------------------------
-         7. Scroll Reveal + KPI Count-Up + Language Bars
-         ------------------------------------------------------------------- */
-      function animateCount(el) {
-        var end = parseInt(el.getAttribute('data-count'), 10);
-        var suffix = el.getAttribute('data-suffix') || '';
-        if (isNaN(end)) return;
-        if (prefersReduced) {
-          el.textContent = end.toLocaleString() + suffix;
-          return;
-        }
-        var duration = 900;
-        var startTime = performance.now();
-        function frame(now) {
-          var t = Math.min(1, (now - startTime) / duration);
-          var eased = 1 - Math.pow(1 - t, 3);
-          var val = Math.round(end * eased);
-          el.textContent = val.toLocaleString() + (t === 1 ? suffix : '');
-          if (t < 1) requestAnimationFrame(frame);
-        }
-        requestAnimationFrame(frame);
-      }
-
-      if ('IntersectionObserver' in window && !prefersReduced) {
-        var revealIO = new IntersectionObserver(function (entries, obs) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('in');
-            entry.target.querySelectorAll('[data-count]').forEach(animateCount);
-            entry.target.querySelectorAll('.lang-bar-fill').forEach(function (bar) {
-              bar.style.width = bar.getAttribute('data-width') || '0%';
-            });
-            obs.unobserve(entry.target);
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-        document.querySelectorAll('.reveal').forEach(function (el) { revealIO.observe(el); });
-      } else {
-        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
-        document.querySelectorAll('.lang-bar-fill').forEach(function (bar) {
-          bar.style.width = bar.getAttribute('data-width') || '0%';
-        });
-      }
+      /* Scroll reveal, KPI count-up, and bar animations removed for calm instant rendering */
 
       /* -------------------------------------------------------------------
          8. Operations Filter Tabs
@@ -2544,11 +2478,7 @@
         panelOutput.textContent = data.output;
         panelPeople.textContent = data.people;
 
-        if (!prefersReduced) {
-          cadencePanel.classList.remove('panel-fade');
-          void cadencePanel.offsetWidth;
-          cadencePanel.classList.add('panel-fade');
-        }
+
       }
 
       stepBtns.forEach(function (btn, idx) {
